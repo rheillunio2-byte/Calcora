@@ -63,7 +63,7 @@ Basic familiarity with the following technologies is recommended:
 - Vite.
 - Git and GitHub.
 
-Experience with mathematical libraries such as Math.js, Nerdamer, and Tesseract.js is helpful when modifying the solver or OCR functionality.
+Familiarity with decimal arithmetic (decimal.js) and Tesseract.js is helpful when modifying the math engine, solver or OCR functionality. Calcora uses its own restricted expression parser; it does not use `eval` or a general-purpose expression library.
 
 ---
 
@@ -86,7 +86,7 @@ Replace `YOUR-USERNAME` with your GitHub username or fork location.
 ### Step 3: Enter the Project Directory
 
 ```bash
-cd Calcora
+cd Calcora/calcora   # the Vite app lives in the calcora/ subfolder
 ```
 
 ### Step 4: Install Dependencies
@@ -465,3 +465,22 @@ Every improvement, whether a small bug fix, a mathematical enhancement, a user i
 ---
 
 *Calcora — Making mathematical problem-solving simpler, smarter, and more accessible.*
+
+---
+
+## Testing requirements (v2)
+
+The application root is `calcora/`. Before opening a pull request, run these **inside `calcora/`**:
+
+```bash
+npm install
+npm test        # Vitest: math engine, solver, steps, history, OCR review flow, keyboard, theme
+npm run build   # production build must succeed
+```
+
+Rules for mathematical changes:
+
+- Every new function, equation type or step generator needs tests, including error cases.
+- Step-by-step output must come from the same computation as the final answer; never hard-code or "infer" working.
+- Unsupported input must produce a clear error or an "answer only" result, never a guess.
+- Automated tests (jsdom) are not browser testing. State which one you did in your pull request.
